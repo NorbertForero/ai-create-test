@@ -1,0 +1,46 @@
+ID_CP,Descripcion,Requeriment,Test Suite,Step ID,Step,Expected Result,SQUAD
+CP01-Reemplazo de información por request,Validar que la información del request de emisión reemplaza la previamente cargada por UW y Hubb (excepto Ramo SIS) si no hay errores,,PIPELINE_TEST_SUIT_BBTLM_1364,1,Ingresar a pipeline,Ingresa correctamente,PIPELINE
+,,,,2,Seleccionar consulta seleccionar Brasil, en emisión y buscar,
+,,,,3,Seleccionar una cotización de Brasil,Aparece la información de la cotización para Brasil,
+,,,,4,Seleccionar Emisión,Ingresa correctamente,
+,,,,5,Verificar reemplazo de datos en BD,Datos reemplazados correctamente,
+CP02-Validación de campos obligatorios,Validar que si no existe Tax id nombre razón social o Id SIS del asegurado se reporta evento al middleware,,PIPELINE_TEST_SUIT_BBTLM_1364,1,Ingresar a pipeline,Ingresa correctamente,PIPELINE
+,,,,2,Seleccionar consulta seleccionar Perú, en emisión y buscar,
+,,,,3,Seleccionar una cotización de Perú,Aparece la información de la cotización para Perú,
+,,,,4,Seleccionar Emisión,Ingresa correctamente,
+,,,,5,Verificar evento en Kafka y workview,Evento reportado correctamente,
+CP03-Extracción de datos por Id SIS,Validar que si llega solo Id SIS se extraen Tax id y nombre razón social del asegurado por catálogo,,PIPELINE_TEST_SUIT_BBTLM_1364,1,Ingresar a pipeline,Ingresa correctamente,PIPELINE
+,,,,2,Seleccionar consulta seleccionar Ecuador, en emisión y buscar,
+,,,,3,Seleccionar una cotización de Ecuador,Aparece la información de la cotización para Ecuador,
+,,,,4,Seleccionar Emisión,Ingresa correctamente,
+,,,,5,Verificar extracción en BD,Datos extraídos correctamente,
+CP04-Llamada al servicio Compliance,Validar que se llama al servicio Compliance con Tax id y nombre razón social y se reintenta en caso de fallo técnico,,PIPELINE_TEST_SUIT_BBTLM_1364,1,Ingresar a pipeline,Ingresa correctamente,PIPELINE
+,,,,2,Seleccionar consulta seleccionar Colombia, en emisión y buscar,
+,,,,3,Seleccionar una cotización de Colombia,Aparece la información de la cotización para Colombia,
+,,,,4,Seleccionar Emisión,Ingresa correctamente,
+,,,,5,Verificar logs de reintentos,Reintentos realizados correctamente,
+CP05-Hit Global o Regional,Validar que si hay Hit Global o Regional se reporta evento al middleware y consolas,,PIPELINE_TEST_SUIT_BBTLM_1364,1,Ingresar a pipeline,Ingresa correctamente,PIPELINE
+,,,,2,Seleccionar consulta seleccionar Brasil, en emisión y buscar,
+,,,,3,Seleccionar una cotización de Brasil,Aparece la información de la cotización para Brasil,
+,,,,4,Seleccionar Emisión,Ingresa correctamente,
+,,,,5,Verificar evento en Kafka y workview,Evento reportado correctamente,
+CP06-Validación de beneficiario diferente,Validar que si el beneficiario es diferente al asegurado se realiza revisión compliance,,PIPELINE_TEST_SUIT_BBTLM_1364,1,Ingresar a pipeline,Ingresa correctamente,PIPELINE
+,,,,2,Seleccionar consulta seleccionar Perú, en emisión y buscar,
+,,,,3,Seleccionar una cotización de Perú,Aparece la información de la cotización para Perú,
+,,,,4,Seleccionar Emisión,Ingresa correctamente,
+,,,,5,Verificar logs de compliance,Revisión compliance realizada correctamente,
+CP07-Validación de tomador diferente,Validar que si el tomador es diferente al asegurado se realiza revisión compliance,,PIPELINE_TEST_SUIT_BBTLM_1364,1,Ingresar a pipeline,Ingresa correctamente,PIPELINE
+,,,,2,Seleccionar consulta seleccionar Ecuador, en emisión y buscar,
+,,,,3,Seleccionar una cotización de Ecuador,Aparece la información de la cotización para Ecuador,
+,,,,4,Seleccionar Emisión,Ingresa correctamente,
+,,,,5,Verificar logs de compliance,Revisión compliance realizada correctamente,
+CP08-Flujo manual de retorno compliance,Validar que en el flujo manual se desbloquea el registro para continuar emisión,,PIPELINE_TEST_SUIT_BBTLM_1364,1,Ingresar a pipeline,Ingresa correctamente,PIPELINE
+,,,,2,Seleccionar consulta seleccionar Colombia, en emisión y buscar,
+,,,,3,Seleccionar una cotización de Colombia,Aparece la información de la cotización para Colombia,
+,,,,4,Seleccionar Emisión,Ingresa correctamente,
+,,,,5,Verificar desbloqueo en BD,Registro desbloqueado correctamente,
+CP09-Continuación de validaciones,Validar que si no hay Hit global o regional la API continúa con las siguientes validaciones,,PIPELINE_TEST_SUIT_BBTLM_1364,1,Ingresar a pipeline,Ingresa correctamente,PIPELINE
+,,,,2,Seleccionar consulta seleccionar Brasil, en emisión y buscar,
+,,,,3,Seleccionar una cotización de Brasil,Aparece la información de la cotización para Brasil,
+,,,,4,Seleccionar Emisión,Ingresa correctamente,
+,,,,5,Verificar logs de validaciones,Validaciones continuadas correctamente,

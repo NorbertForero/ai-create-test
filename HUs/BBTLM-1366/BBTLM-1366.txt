@@ -1,0 +1,31 @@
+https://chubb-global.atlassian.net/browse/BBTLM-1366
+
+Coverage Validations
+
+Toda informacion que llegue desde la orden de emision (request del middleware) debera ser tomada como informacion definitiva para la validacion .
+
+En caso de no tener errores durante todo el proceso de validacion en la informacion que llega del middleware y de ser diferente a lo previamente cargado por UW y Hubb se debera proceder a reemplazar . .
+
+Coverage information: (filtrar por Columna I MVP1 y screen sub section:Coverage information).
+
+-Debera validar la obligatoriedad de los datos de coberturas segun front actualmente  (tax https://jira.chubb.com/browse/PL-186) y  Segun  mapping .
+
+Debera validar todo campo mandatorio y Mandatorio condicionado de acuerdo a las reglas del mapping (catalogos o business rules) Campos Mandatorios, Opcionales y Automaticos y errores handling Pipeline 3.0 V2.0.xlsx
+
+Todo campo que indique “Calculado de Catalogo” debera ser obligatorio y obtenido del catalogo segun mapping. Campos Mandatorios, Opcionales y Automaticos y errores handling Pipeline 3.0 V2.0.xlsx
+
+Todo campo que indique “pre-cargado” seran campos que vienen cargados del flujo del proceso y deberan ser reeeplazados segun Criterio de aceptacion 1 en caso de que sean reportados en el request Canonio  “En emision” Campos Mandatorios, Opcionales y Automaticos y errores handling Pipeline 3.0 V2.0.xlsx
+
+El Rimet es obligatorio para la emision. Si el rimet enviado para el proceso de emision en el canonico es diferente del previamente cargado por el hubb o el UW se debera tomar el de la orden de emision (canonico de la API) como rimet base y rimet a emitir.
+
+Sino llega en el canonico y esta previamente cargado por parte del Hubb /UW debera tomar los  que policy admin -Pipeline.
+
+En caso de No existir el rimet Base cargado en el policy admin y sino llega en el canonico deberá reportar el evento de Kafka correspondiente en el middleware  (según mapping  ) ¹para registro en workview y asignación en la  workbasket de emision manual. https://chubb-global.atlassian.net/browse/BBTLM-104
+
+En caso de que llegue coberturas que esten creadas previamente en Pipeline debera reemplazarlas.
+
+En caso de que existan coberturas en Pipeline que no hayan sido enviadas desde middleware deberan ser eliminadas.
+
+NOTA: la version final del archivo Campos Mandatorios, Opcionales y Automaticos y errores handling Pipeline 3.0 V2.0.xlsx estara cerrada por la historia habilitadora de IT donde se documentaran las validaciones front directo frente a codigo de la plataforma.
+
+

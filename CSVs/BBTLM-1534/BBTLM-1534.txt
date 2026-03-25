@@ -1,0 +1,9 @@
+https://chubb-global.atlassian.net/browse/BBTLM-1534
+
+
+La API de validación, deberá validar la existencia del número de póliza para todas las transacciones. Si cuenta con el número de póliza deberá enviar a la emisión según historia de usuario https://chubb-global.atlassian.net/browse/BBTLM-482 . Si no cuenta con número de póliza deberá llamar al servicio póliza de refencia - SIS existente para la reserva de número de póliza. 
+
+La API llamará al servicio póliza de referencia enviando y recibiendo los campos según mapping de reserva  Mapping de Reserva - Ws Booking Policy mapping.xlsx. (Historia Azure Change Request 9173 Servicio Póliza de Referencia) . según la misma funcionalidad del botón Emitir en el front de Pipeline
+
+En caso de tener fallo Técnico en la llamada al servicio, se deberá reintentar según definicion de historia habilitadora definida con arquitectura. Si no se logra obtener la respuesta del servicio, la API deberá  reportar al middleware el evento  para registro del error en  workview y asignación en la  workbasket de emision manual según mapping de validaciones generales. https://chubb-global.atlassian.net/browse/BBTLM-104
+
